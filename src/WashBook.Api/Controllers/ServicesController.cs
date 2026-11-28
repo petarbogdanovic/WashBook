@@ -1,0 +1,22 @@
+using Microsoft.AspNetCore.Mvc;
+using WashBook.Api.Models;
+
+namespace WashBook.Api.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class ServicesController : ControllerBase
+{
+    private static readonly List<Service> services = new List<Service>
+    {
+        new Service { Id = 1, Name = "Car Wash", Price = 15.00m, DurationMinutes = 30 },
+        new Service { Id = 2, Name = "Interior Cleaning", Price = 25.00m, DurationMinutes = 60 },
+        new Service { Id = 3, Name = "Waxing", Price = 30.00m, DurationMinutes = 45 },
+    };
+
+    [HttpGet(Name = "GetServices")]
+    public IEnumerable<Service> Get()
+    {
+        return services;
+    }
+}
