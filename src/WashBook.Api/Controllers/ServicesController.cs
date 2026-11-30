@@ -30,4 +30,13 @@ public class ServicesController : ControllerBase
         
     }
 
+    [HttpPost(Name = "CreateService")]
+    public ActionResult<Service> CreateService(Service service)
+    {
+        int maxId = services.Select(i => i.Id).DefaultIfEmpty(0).Max() + 1;
+        service.Id = maxId;
+        services.Add(service);
+        return CreatedAtAction(nameof(GetById), new {id = service.Id}, service);
+    }
+
 }
