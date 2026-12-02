@@ -34,14 +34,44 @@ namespace WashBook.Api.Persistence.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<decimal>("Price")
-                        .HasColumnType("numeric");
+                        .HasPrecision(6, 2)
+                        .HasColumnType("numeric(6,2)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Services");
+                    b.ToTable("Services", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Services_DurationMinutes", " \"DurationMinutes\" BETWEEN 30 AND 300 ");
+
+                            t.HasCheckConstraint("CK_Services_Price", " \"Price\" BETWEEN 500.00 AND 4999.99 ");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            DurationMinutes = 30,
+                            Name = "Car Wash",
+                            Price = 1000.00m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DurationMinutes = 60,
+                            Name = "Interior Cleaning",
+                            Price = 750.00m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DurationMinutes = 45,
+                            Name = "Waxing",
+                            Price = 2000.00m
+                        });
                 });
 #pragma warning restore 612, 618
         }
