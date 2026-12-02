@@ -1,6 +1,6 @@
 @WashBook.Api_HostAddress = http://localhost:5074
 
-GET {{WashBook.Api_HostAddress}}/weatherforecast/
+GET {{WashBook.Api_HostAddress}}/api/services
 Accept: application/json
 
 ###
