@@ -27,9 +27,9 @@ public class ServicesController(IServiceCatalog catalog) : ControllerBase
     [HttpPost(Name = "CreateService")]
     public ActionResult<Service> CreateService(Service service)
     {
-        int newId = catalog.Add(service);
+        Service newService = catalog.Add(service);
 
-        return CreatedAtAction(nameof(GetById), new {id = newId}, catalog.GetById(newId));
+        return CreatedAtAction(nameof(GetById), new {id = newService.Id}, newService);
     }
 
 }

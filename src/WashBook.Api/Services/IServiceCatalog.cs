@@ -5,5 +5,5 @@ public interface IServiceCatalog
 {
     IReadOnlyList<Service> GetAll();
     Service? GetById(int id);
-    int Add(Service service);
+    Service Add(Service service);
 }
