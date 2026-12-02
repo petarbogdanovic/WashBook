@@ -9,7 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddSingleton<IServiceCatalog, InMemoryServiceCatalog>();
 builder.Services.Configure<SmtpOptions>(builder.Configuration.GetSection("Smtp"));
-// builder.Configuration.GetConnectionString("Default");
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
