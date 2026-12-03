@@ -10,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
-builder.Services.AddSingleton<IServiceCatalog, InMemoryServiceCatalog>();
+builder.Services.AddScoped<IServiceCatalog, EfServiceCatalog>();
 builder.Services.Configure<SmtpOptions>(builder.Configuration.GetSection("Smtp"));
 builder.Services.AddDbContext<AppDbContext>(o =>
          o.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
